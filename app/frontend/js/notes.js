@@ -49,6 +49,7 @@ function showNotesView() {
     if (typeof hideFeedViews === 'function') hideFeedViews();
     if (typeof hidePortfolioView === 'function') hidePortfolioView();
     if (typeof hideCalendarView === 'function') hideCalendarView();
+    if (typeof hideHedgeFundView === 'function') hideHedgeFundView();
     exitNoteSelectMode();
     closeNoteEditor();
 

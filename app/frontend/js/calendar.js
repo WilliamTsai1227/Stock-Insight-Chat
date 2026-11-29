@@ -188,6 +188,7 @@ function showCalendarView() {
     if (typeof hideNotesView === 'function') hideNotesView();
     if (typeof hideFeedViews === 'function') hideFeedViews();
     if (typeof hidePortfolioView === 'function') hidePortfolioView();
+    if (typeof hideHedgeFundView === 'function') hideHedgeFundView();
     if (typeof exitNoteSelectMode === 'function') exitNoteSelectMode();
 
     calEl('chat-messages').style.display = 'none';

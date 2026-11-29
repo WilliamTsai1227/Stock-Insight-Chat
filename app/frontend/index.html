@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="/css/market-feed.css">
     <link rel="stylesheet" href="/css/portfolio.css">
     <link rel="stylesheet" href="/css/calendar.css">
+    <link rel="stylesheet" href="/css/hedge-fund.css">
     <link rel="stylesheet" href="/css/ai-assistant.css">
     <link rel="stylesheet" href="/css/share.css">
     <link rel="stylesheet" href="/css/tour.css">
@@ -107,6 +108,12 @@
             <button id="calendar-btn" class="new-chat-btn explore-btn">
                 <i data-lucide="calendar-days"></i>
                 <span>行事曆</span>
+            </button>
+
+            <!-- AI 對沖基金：多位投資大師 agent 平行分析美股＋回測（hedge-fund.js，移植自 virattt/ai-hedge-fund） -->
+            <button id="hedge-fund-btn" class="new-chat-btn explore-btn">
+                <i data-lucide="landmark"></i>
+                <span>AI 對沖基金</span>
             </button>
             </nav>
 
@@ -425,6 +432,94 @@
                             <aside id="cal-agenda" class="cal-agenda" aria-live="polite"></aside>
                         </div>
                         <div id="cal-list" class="cal-list hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI 對沖基金：投資大師 agent 分析與回測（hedge-fund.js；後端 /api/hedge-fund） -->
+            <div id="hedge-fund-view" class="hf-view">
+                <div class="hf-header">
+                    <nav class="hf-tabs" role="tablist" aria-label="AI 對沖基金">
+                        <button type="button" class="hf-tab active" data-tab="run" role="tab" aria-selected="true">分析</button>
+                        <button type="button" class="hf-tab" data-tab="backtest" role="tab" aria-selected="false">回測</button>
+                    </nav>
+                    <p class="hf-disclaimer"><i data-lucide="info"></i><span>教學與研究用途：模擬決策，不會下單，也不構成投資建議。</span></p>
+                </div>
+
+                <div class="hf-scroll">
+                    <div class="hf-panel">
+                        <p id="hf-notice" class="hf-notice hidden" role="status" aria-live="polite"></p>
+
+                        <section class="hf-card hf-form">
+                            <div class="hf-row">
+                                <label class="hf-field hf-field-wide">
+                                    <span>美股代號（逗號分隔）</span>
+                                    <input id="hf-tickers" type="text" autocomplete="off" spellcheck="false" placeholder="AAPL, MSFT, NVDA">
+                                </label>
+                                <label class="hf-field hf-field-sm">
+                                    <span>初始資金（USD）</span>
+                                    <input id="hf-cash" type="number" min="1000" step="1000" value="100000">
+                                </label>
+                                <label class="hf-field hf-field-sm">
+                                    <span>模型</span>
+                                    <select id="hf-model"></select>
+                                </label>
+                            </div>
+                            <p id="hf-source" class="hf-source"></p>
+                        </section>
+
+                        <section class="hf-card">
+                            <div class="hf-analyst-head">
+                                <h3 class="hf-section-title">分析師</h3>
+                                <span id="hf-analyst-count" class="hf-count"></span>
+                                <div class="hf-presets" role="group" aria-label="快速選擇">
+                                    <button type="button" class="hf-preset" data-preset="default">預設</button>
+                                    <button type="button" class="hf-preset" data-preset="persona">投資大師</button>
+                                    <button type="button" class="hf-preset" data-preset="quant">量化</button>
+                                    <button type="button" class="hf-preset" data-preset="all">全選</button>
+                                </div>
+                            </div>
+                            <div id="hf-analysts" class="hf-analysts"></div>
+                        </section>
+
+                        <div id="hf-panel-run">
+                            <section class="hf-card hf-form hf-actions">
+                                <label class="hf-field hf-field-sm">
+                                    <span>資料起日</span>
+                                    <input id="hf-start" type="date">
+                                </label>
+                                <label class="hf-field hf-field-sm">
+                                    <span>分析日（資料迄日）</span>
+                                    <input id="hf-end" type="date">
+                                </label>
+                                <div class="hf-buttons">
+                                    <button type="button" id="hf-run" class="hf-primary"><i data-lucide="play"></i><span>開始分析</span></button>
+                                    <button type="button" id="hf-stop" class="hf-secondary hidden"><i data-lucide="square"></i><span>停止</span></button>
+                                </div>
+                            </section>
+                            <div id="hf-progress" class="hf-progress hidden" aria-live="polite"></div>
+                            <div id="hf-results" class="hf-results"></div>
+                        </div>
+
+                        <div id="hf-panel-backtest" class="hidden">
+                            <section class="hf-card hf-form hf-actions">
+                                <label class="hf-field hf-field-sm">
+                                    <span>回測起日</span>
+                                    <input id="hf-bt-start" type="date">
+                                </label>
+                                <label class="hf-field hf-field-sm">
+                                    <span>回測迄日</span>
+                                    <input id="hf-bt-end" type="date">
+                                </label>
+                                <div class="hf-buttons">
+                                    <button type="button" id="hf-bt-run" class="hf-primary"><i data-lucide="history"></i><span>開始回測</span></button>
+                                    <button type="button" id="hf-bt-stop" class="hf-secondary hidden"><i data-lucide="square"></i><span>停止</span></button>
+                                </div>
+                                <p id="hf-bt-hint" class="hf-hint"></p>
+                            </section>
+                            <div id="hf-bt-progress" class="hf-progress hidden" aria-live="polite"></div>
+                            <div id="hf-bt-results" class="hf-results"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1050,6 +1145,7 @@
     <script src="/js/market-feed.js"></script>
     <script src="/js/portfolio.js"></script>
     <script src="/js/calendar.js"></script>
+    <script src="/js/hedge-fund.js"></script>
     <script src="/js/ai-assistant.js"></script>
     <script src="/js/share-chat.js"></script>
     <script src="/js/tour.js"></script>
