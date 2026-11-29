@@ -90,6 +90,7 @@ function showPortfolioView() {
     if (typeof hideNotesView === 'function') hideNotesView();
     if (typeof hideFeedViews === 'function') hideFeedViews();
     if (typeof hideCalendarView === 'function') hideCalendarView();
+    if (typeof hideHedgeFundView === 'function') hideHedgeFundView();
     if (typeof exitNoteSelectMode === 'function') exitNoteSelectMode();
 
     pfEl('chat-messages').style.display = 'none';

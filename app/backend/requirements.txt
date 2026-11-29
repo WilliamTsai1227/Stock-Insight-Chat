@@ -63,6 +63,9 @@ nh3==0.3.8
 # 深度研究：解析上傳的 .xlsx（OpenAI File Search 不支援試算表，需自行轉文字）
 openpyxl==3.1.5
 packaging==23.2
+# AI 對沖基金（app/backend/hedge_fund，移植自 virattt/ai-hedge-fund）的 agent 以 pandas 計算指標。
+# 2.2.x 是最後一個支援 numpy 1.26 的系列；只在使用該功能時才 import（見 api/hedge_fund.py）。
+pandas==2.2.3
 passlib==1.7.4
 pluggy==1.6.0
 portalocker==2.10.1
@@ -81,6 +84,7 @@ python-jose==3.5.0
 # 深度研究：研究報告的 .docx 產出。與 HTML 樣板吃同一份結構化物件，
 # 不做 HTML 轉檔 —— pandoc / LibreOffice 那類方案要 1GB+ 記憶體，
 # backend 的 mem_limit 只有 640m，裝不下。
+python-dateutil==2.9.0.post0
 python-docx==1.1.2
 python-multipart==0.0.9
 # 深度研究：簡報的 .pptx 產出（會連帶安裝 lxml / Pillow / XlsxWriter）。

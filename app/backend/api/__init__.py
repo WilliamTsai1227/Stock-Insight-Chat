@@ -15,6 +15,7 @@ from .chat_artifacts import router as chat_artifacts_router
 from .skills import router as skills_router
 from .chat_share import router as chat_share_router
 from .calendar import router as calendar_router
+from .hedge_fund import router as hedge_fund_router
 
 
 api_router = APIRouter()
@@ -66,5 +67,8 @@ api_router.include_router(chat_share_router)
 
 # 投資行事曆（Lambda 寫入 MongoDB market_events，這裡依庫存／觀察清單組合）
 api_router.include_router(calendar_router)
+
+# AI 對沖基金（移植自 virattt/ai-hedge-fund；多位投資大師 agent 平行分析＋回測，獨立功能）
+api_router.include_router(hedge_fund_router)
 
 __all__ = ["api_router"]

@@ -3125,6 +3125,7 @@ function showProjectView(project, options = {}) {
     if (typeof hideFeedViews === 'function') hideFeedViews();
     if (typeof hidePortfolioView === 'function') hidePortfolioView();
     if (typeof hideCalendarView === 'function') hideCalendarView();
+    if (typeof hideHedgeFundView === 'function') hideHedgeFundView();
     const main = document.querySelector('.main-content');
     if (main) main.classList.add('project-view-mode');
     document.getElementById('chat-messages').style.display  = 'none';
@@ -3338,6 +3339,7 @@ function showChatView() {
     if (typeof hideFeedViews === 'function') hideFeedViews();
     if (typeof hidePortfolioView === 'function') hidePortfolioView();
     if (typeof hideCalendarView === 'function') hideCalendarView();
+    if (typeof hideHedgeFundView === 'function') hideHedgeFundView();
     document.getElementById('project-view').style.display   = 'none';
     const main = document.querySelector('.main-content');
     if (main) main.classList.remove('project-view-mode');
@@ -3367,6 +3369,7 @@ function showExploreView() {
     if (typeof hideFeedViews === 'function') hideFeedViews();
     if (typeof hidePortfolioView === 'function') hidePortfolioView();
     if (typeof hideCalendarView === 'function') hideCalendarView();
+    if (typeof hideHedgeFundView === 'function') hideHedgeFundView();
     // 離開對話視圖時收掉選取模式，否則回來會看到孤兒勾選框
     if (typeof exitNoteSelectMode === 'function') exitNoteSelectMode();
 

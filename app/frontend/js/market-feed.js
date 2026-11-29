@@ -55,6 +55,7 @@ function showFeedView(kind) {
     hideFeedViews();
     if (typeof hidePortfolioView === 'function') hidePortfolioView();
     if (typeof hideCalendarView === 'function') hideCalendarView();
+    if (typeof hideHedgeFundView === 'function') hideHedgeFundView();
 
     document.getElementById('chat-messages').style.display = 'none';
     document.getElementById('project-view').style.display = 'none';
