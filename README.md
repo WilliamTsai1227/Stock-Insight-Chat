@@ -64,6 +64,13 @@ flowchart LR
 - **深度研究**：skill 取代預設的研究簡報格式；上傳的文件、試算表、圖片照常讀取。
 - **股市 Agent**：一律走思考模式；Router 依資料清單檢索，網路搜尋由 Tavily 改為 `deep_web_search`（與深度研究相同的 OpenAI Web Search 多輪查證，每輪上限 `DEEP_SEARCH_MAX_CALLS_PER_TURN`，預設 4），用量以 `stock_agent_deep_lookup` 記入配額。
 
+### AI 對沖基金（獨立功能）
+
+側欄「AI 對沖基金」：移植自 [virattt/ai-hedge-fund](https://github.com/virattt/ai-hedge-fund)（MIT），
+19 位分析師（巴菲特、葛拉漢、林區…等 13 位投資大師人設＋6 位量化）平行分析美股 → 風控算部位上限 →
+投組經理給出模擬決策，另有逐日回測。資料來源為 Financial Datasets（美股），用量計入同一份 token 配額。
+規格見 [specifications/hedge_fund_spec.md](specifications/hedge_fund_spec.md)，出處見 [third_party/ai-hedge-fund/](third_party/ai-hedge-fund/)。
+
 ### 技術棧
 
 | 層 | 技術 |
